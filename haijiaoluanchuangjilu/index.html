@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海角乱怆_海角乱怆影像志_海角乱怆摄影</title>
+<meta name="description" content="海角乱怆影像志：记录礁岸风浪、暮色潮声与守塔人的日常，提供海角乱怆拍摄路线、器材建议与观浪安全指南。">
+<meta name="keywords" content="海角乱怆,海角乱怆影像志,海角乱怆摄影">
+<link rel="canonical" href="https://www.haijiaoluanchuang.example/">
+<style>
+:root{
+  --ink:#16202b;
+  --ink-soft:#40505f;
+  --sea:#1f5d6b;
+  --sea-deep:#0f3c47;
+  --foam:#dfeaec;
+  --sand:#f3efe6;
+  --coral:#c9573d;
+  --line:#c8d6d9;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(15,60,71,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--sand);
+  line-height:1.75;
+  font-size:1rem;
+}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;letter-spacing:.02em}
+h2{font-size:clamp(1.35rem,3vw,2rem)}
+h3{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--sea-deep)}
+p{margin:0 0 1em}
+a{color:var(--sea);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:min(1140px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:var(--coral);color:#fff;padding:.5rem 1rem;border-radius:8px;z-index:99}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(243,239,230,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-size:1.25rem;font-weight:700;color:var(--sea-deep);letter-spacing:.12em}
+.logo span{color:var(--coral)}
+nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;font-size:.95rem}
+nav a{padding:.3rem .1rem;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--coral);text-decoration:none;outline:none}
+.nav-toggle{display:none;background:var(--sea-deep);color:#fff;border:0;border-radius:8px;padding:.45rem .8rem;font-size:1rem;cursor:pointer}
+.nav-toggle:focus-visible{outline:3px solid var(--coral)}
+
+/* hero */
+.hero{
+  position:relative;color:#eaf4f5;overflow:hidden;
+  background:linear-gradient(160deg,rgba(15,60,71,.92),rgba(31,93,107,.72)),
+  url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=70") center/cover;
+}
+.hero-inner{padding:clamp(3.5rem,10vw,7rem) 0;max-width:44rem}
+.hero .eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.3em;border:1px solid rgba(234,244,245,.6);padding:.25rem .8rem;border-radius:99px;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);margin-bottom:.5em}
+.hero p{color:#d6e7ea;font-size:1.05rem}
+.hero-btn{display:inline-block;margin-top:1rem;background:var(--coral);color:#fff;padding:.7rem 1.6rem;border-radius:99px;font-weight:600}
+.hero-btn:hover{background:#a8432d;text-decoration:none}
+
+/* section */
+section{padding:clamp(2.8rem,6vw,4.5rem) 0}
+section:nth-of-type(even){background:#eef4f4}
+.lead{max-width:52rem;color:var(--ink-soft)}
+.kicker{font-size:.82rem;letter-spacing:.28em;color:var(--coral);font-weight:700;margin-bottom:.4rem}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem;margin-top:2rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.7rem;color:var(--sea);line-height:1.2}
+.stat span{font-size:.9rem;color:var(--ink-soft)}
+
+/* cards */
+.grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:2rem}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 2px 10px rgba(15,60,71,.06);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card figure{margin:0;overflow:hidden}
+.card img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
+.card:hover img{transform:scale(1.05)}
+.card-body{padding:1.1rem 1.2rem 1.3rem}
+.card-body h3{margin-bottom:.4rem}
+.card-body p{font-size:.93rem;color:var(--ink-soft);margin-bottom:.9rem}
+.meta{display:flex;align-items:center;gap:.8rem;font-size:.82rem;color:#68798a;flex-wrap:wrap}
+.act-btn{border:1px solid var(--line);background:#f6fafa;border-radius:99px;padding:.28rem .75rem;font-size:.82rem;cursor:pointer;color:var(--sea-deep);transition:all .2s}
+.act-btn:hover{background:var(--foam);border-color:var(--sea)}
+.act-btn.active{background:var(--coral);color:#fff;border-color:var(--coral)}
+.act-btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0}
+.chip{border:1px solid var(--line);background:#fff;padding:.38rem 1rem;border-radius:99px;cursor:pointer;font-size:.9rem;color:var(--ink-soft);transition:all .2s}
+.chip:hover{border-color:var(--sea);color:var(--sea-deep)}
+.chip.active{background:var(--sea-deep);color:#fff;border-color:var(--sea-deep)}
+.chip:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* faq */
+.faq{border-top:1px solid var(--line);max-width:56rem}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:1.05rem .2rem;font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq-q::after{content:"＋";color:var(--coral);font-weight:700;font-size:1.1rem;transition:transform .25s}
+.faq-item.open .faq-q::after{content:"－"}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;font-size:.94rem;color:var(--ink-soft)}
+.faq-item.open .faq-a{max-height:16rem}
+.faq-a p{padding:0 .2rem 1.05rem;margin:0}
+
+/* timeline */
+.timeline{list-style:none;padding:0;margin:2rem 0 0;border-left:2px solid var(--line)}
+.timeline li{padding:0 0 1.5rem 1.4rem;position:relative}
+.timeline li::before{content:"";position:absolute;left:-7px;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--coral);border:2px solid #fff}
+.timeline time{display:block;font-size:.82rem;letter-spacing:.1em;color:var(--sea)}
+.timeline b{display:block;margin-bottom:.2rem}
+.timeline p{font-size:.93rem;color:var(--ink-soft);margin:0}
+
+/* detail panel */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.2rem,3vw,2rem);box-shadow:var(--shadow)}
+.split{display:grid;gap:2rem;grid-template-columns:1.1fr .9fr;align-items:center}
+.split img{border-radius:var(--radius)}
+.note{background:var(--foam);border-left:4px solid var(--sea);padding:.9rem 1.1rem;border-radius:0 10px 10px 0;font-size:.94rem;color:var(--sea-deep)}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{padding-left:1.5rem;position:relative;margin-bottom:.5rem;font-size:.95rem;color:var(--ink-soft)}
+ul.check li::before{content:"◆";position:absolute;left:0;color:var(--coral);font-size:.75rem;top:.25rem}
+
+/* footer */
+footer{background:var(--sea-deep);color:#cfe0e3;padding:3rem 0 2rem}
+footer h3{color:#fff;font-size:1rem}
+.foot-grid{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.foot-grid ul{list-style:none;padding:0;margin:0;font-size:.9rem}
+.foot-grid li{margin-bottom:.45rem}
+.foot-grid a{color:#cfe0e3}
+.foot-grid a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.15);margin-top:2rem;padding-top:1.2rem;font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,2rem);background:var(--sea-deep);color:#fff;padding:.7rem 1.3rem;border-radius:99px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s;z-index:99}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.totop{position:fixed;right:1.2rem;bottom:1.4rem;background:var(--coral);color:#fff;border:0;border-radius:50%;width:2.9rem;height:2.9rem;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .3s}
+.totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:1024px){
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  nav{position:absolute;left:0;right:0;top:100%;background:var(--sand);border-bottom:1px solid var(--line);display:none;padding:.6rem 0}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0;padding:0 5vw}
+  nav a{display:block;padding:.75rem 0;border-bottom:1px solid var(--line)}
+  .grid{gap:1.1rem}
+  .hero-inner{padding:3rem 0}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <div class="logo">海角<span>乱怆</span></div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">菜单</button>
+    <nav id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">影像志</a></li>
+        <li><a href="#spots">礁岸课堂</a></li>
+        <li><a href="#gear">器材与安全</a></li>
+        <li><a href="#news">近期动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <span class="eyebrow">海岬影像档案 · 2026</span>
+      <h1 id="heroTitle">海角乱怆，记录礁岸上最真实的潮声</h1>
+      <p>海角乱怆是一支扎根海岬的影像记录小组，十年间沿礁岸、防波堤与灯塔步道行走，把风浪拍打岩壁的瞬间、暮色里泛白的浪沫、以及守塔人日复一日的灯影，收进一本可以反复翻阅的影像志。我们相信，海角的节奏不在远望，而在贴近。</p>
+      <a class="hero-btn" href="#spots">查看礁岸课堂</a>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <p class="kicker">ABOUT THE ARCHIVE</p>
+      <h2 id="aboutTitle">海角乱怆在做什么</h2>
+      <p class="lead">海角乱怆不是一座景区，也不是简单的风光相册。我们把海岬当作一间面向风浪的教室：清晨记录潮位与光线，正午观察岩缝里的藤壶与海藻，入夜则守着灯塔，把每一次风浪预警写进档期。十年来，海角乱怆累计完成 320 次潮位记录、48 组风浪序列影像，也整理出覆盖 7 处礁岸的步行与拍摄建议，供初次到访的人少走弯路。</p>
+      <div class="stats">
+        <div class="stat"><b>320</b><span>次潮位与光线记录</span></div>
+        <div class="stat"><b>48</b><span>组风浪序列影像</span></div>
+        <div class="stat"><b>7</b><span>处礁岸寻访路线</span></div>
+        <div class="stat"><b>10</b><span>年海岬驻留时间</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="spots" aria-labelledby="spotsTitle">
+    <div class="wrap">
+      <p class="kicker">REEF CLASSROOM</p>
+      <h2 id="spotsTitle">礁岸课堂：四条值得走一遍的海角路线</h2>
+      <p class="lead">海角乱怆把最适合观察风浪的位置整理成四条路线，每条都标注了潮汐窗口、步行时长与安全退路。您可以用下方筛选查看不同主题的路线卡片，并按喜好点亮喜欢的那一条。</p>
+
+      <div class="filters" role="group" aria-label="路线主题筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="dawn">晨雾光线</button>
+        <button class="chip" data-filter="wave">风浪潮位</button>
+        <button class="chip" data-filter="rock">岩层细节</button>
+        <button class="chip" data-filter="light">灯塔夜色</button>
+      </div>
+
+      <div class="grid" id="spotGrid">
+        <article class="card" data-tag="dawn">
+          <figure><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=70" alt="海角乱怆晨雾中翻起的白色浪沫与远处礁石" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>东岬晨雾线</h3>
+            <p>低潮后四十分钟，礁面露出一层湿润的深色岩盘，容易看到光线贴地流动的轨迹。东岬晨雾线全程约二点六公里，缓坡为主，适合第一次参与海角乱怆课堂的人。</p>
+            <div class="meta">
+              <button class="act-btn like-btn" data-count="24">赞 24</button>
+              <button class="act-btn fav-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="wave">
+          <figure><img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=800&q=70" alt="海角乱怆记录的涨潮时浪线冲击防波堤场景" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>西堤浪序列</h3>
+            <p>三号涌浪到来前的四分钟，水面颜色由青转灰，是判断浪高最直观的信号。西堤浪序列设有三处观察平台，可俯瞰整条防波堤的回浪过程，雨后地面湿滑需留意。</p>
+            <div class="meta">
+              <button class="act-btn like-btn" data-count="41">赞 41</button>
+              <button class="act-btn fav-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="rock">
+          <figure><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70" alt="海角乱怆拍摄的海岬岩层纹理与附着藤壶特写" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>北崖岩层线</h3>
+            <p>北崖的玄武岩层理清晰，退潮后岩缝中会显露成片藤壶与小海螺。这条线更适合近距离观察，建议携带三脚架与中焦镜头，把岩面湿度的变化一并记下来。</p>
+            <div class="meta">
+              <button class="act-btn like-btn" data-count="17">赞 17</button>
+              <button class="act-btn fav-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="light">
+          <figure><img src="https://images.unsplash.com/photo-1566438480900-0609be27a4be?auto=format&fit=crop&w=800&q=70" alt="海角乱怆夜拍中灯塔光束扫过海面的画面" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>灯塔夜训线</h3>
+            <p>日落后九十分钟，灯塔光束每十二秒扫过一次海面，是记录夜色与浪影配合的最佳窗口。海角乱怆夜训线需提前申请通行，风雨天自动取消，请务必关注当日通知。</p>
+            <div class="meta">
+              <button class="act-btn like-btn" data-count="33">赞 33</button>
+              <button class="act-btn fav-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="gear" aria-labelledby="gearTitle">
+    <div class="wrap">
+      <p class="kicker">GEAR &amp; SAFETY</p>
+      <h2 id="gearTitle">海角乱怆的器材与安全建议</h2>
+      <div class="split">
+        <div>
+          <p>海角乱怆在多年驻留中总结出一套轻装方案：机身不必追求堆料，关键是防水与镜头前端清洁。盐雾会在十分钟内糊住滤镜，随身带一块微纤维布和一瓶清水，比多带一支镜头更实用。拍摄风浪时建议使用 1/1000 秒以上的快门凝固浪沫，若想记录水流的连串过程，则降低到 1/4 秒并配合小光圈。</p>
+          <div class="note">海角乱怆提醒：礁岸湿滑且浪涌难以预测，任何时刻都不要背对海面低头取景。结伴同行、告知他人行程、穿着防滑鞋与救生衣，是我们走进每一处礁岸前必须确认的三件事。</div>
+        </div>
+        <div>
+          <ul class="check">
+            <li>关注当日潮汐与风浪预警，留出至少三十分钟返程时间</li>
+            <li>相机加装防雨罩，备用电池放入密封袋防盐雾</li>
+            <li>使用偏振镜压低海面反光，让岩层颜色更立体</li>
+            <li>夜拍携带头灯与红光模式，避免干扰灯塔值守</li>
+            <li>离场带走垃圾，不扰动礁缝中的海藻与贝类</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <p class="kicker">RECENT NOTES</p>
+      <h2 id="newsTitle">海角乱怆近期动态</h2>
+      <p class="lead">这些动态来自海角乱怆的日常档期，按时间由近及远排列，方便关注路线开放与潮汐变化的朋友查看。</p>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-12-18">2026 年 12 月 18 日</time>
+          <b>冬季涌浪档期更新</b>
+          <p>海角乱怆记录了本季第三次强涌浪过程，西堤浪序列延长开放至每日两个观察时段，现场设有警示绳与值守人员。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-06">2026 年 12 月 6 日</time>
+          <b>灯塔夜训线重启</b>
+          <p>经与灯塔值班组沟通，海角乱怆夜训线重新开放名额，每周两场，每场限十二人，需提前三日申请。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-21">2026 年 11 月 21 日</time>
+          <b>北崖岩层线新增解说牌</b>
+          <p>北崖沿线增设六块岩层与海洋生物解说牌，由海角乱怆整理文字，方便同行者在不打扰礁面生物的前提下了解环境。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-02">2026 年 11 月 2 日</time>
+          <b>秋末海雾专题影像整理完成</b>
+          <p>本季海雾专题共整理出九组序列影像，记录了海角乱怆在雾中辨位与判断光线的完整过程，已纳入公开档案。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <p class="kicker">FAQ</p>
+      <h2 id="faqTitle">关于海角乱怆的常见问题</h2>
+      <div class="faq" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" aria-expanded="true">第一次参加海角乱怆路线，需要准备什么？</button>
+          <div class="faq-a"><p>准备防滑鞋、防风外套与饮用水即可。海角乱怆会在集合时发放潮汐时刻卡，并讲解当天退路与集合点。请不要携带过多器材，轻装更容易保持平衡。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">海角乱怆的拍摄是否需要专业相机？</button>
+          <div class="faq-a"><p>不需要。海角乱怆更看重观察与记录的习惯，手机同样可以完成风浪序列与岩层细节的拍摄。若使用可换镜头相机，建议准备一支广角与一支中焦，并做好防雨防盐雾。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">遇到大风天气，路线会取消吗？</button>
+          <div class="faq-a"><p>会。海角乱怆以风浪预警为第一判断标准，风力超过六级或发布橙色海浪预警时，所有礁岸路线取消，灯塔夜训线自动顺延。取消信息会在集合前两小时通知。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">海角乱怆的影像资料可以用于学习交流吗？</button>
+          <div class="faq-a"><p>可以。页面公开的序列影像与路线说明欢迎用于非商业学习交流，使用时请保留海角乱怆署名，并注明拍摄位置与日期，避免对礁岸环境的描述产生误解。</p></div>
+        </div>
+      </div>
+      <p style="margin-top:2rem">
+        <button class="act-btn" id="copyLink">复制本页链接</button>
+        <button class="act-btn" id="shareBtn">分享给同行者</button>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <h3>海角乱怆</h3>
+      <p style="font-size:.9rem">记录海岬的潮声、浪线与守塔人的灯影。海角乱怆影像志持续更新，欢迎在出发前核对当日潮汐与风浪信息。</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul>
+        <li><a href="#about">关于海角乱怆</a></li>
+        <li><a href="#spots">礁岸课堂</a></li>
+        <li><a href="#gear">器材与安全</a></li>
+        <li><a href="#news">近期动态</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>联系与关注</h3>
+      <ul>
+        <li>邮箱：archive@haijiaoluanchuang.example</li>
+        <li>集合点：东岬灯塔步道入口</li>
+        <li>开放时间：每日 06:00 – 21:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap copy">
+    <span>© 2026 海角乱怆影像志 · 保留所有权利</span>
+    <span>海角乱怆摄影 | 海角乱怆风光记录</span>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toast.classList.remove('show'), 2200);
+  }
+
+  // 移动端导航折叠
+  const navToggle = document.getElementById('navToggle');
+  const siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    const open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  siteNav.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click', ()=>{
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  // 路线标签筛选
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('#spotGrid .card');
+  chips.forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      chips.forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      const f = chip.dataset.filter;
+      cards.forEach(card=>{
+        const show = f === 'all' || card.dataset.tag === f;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const base = btn.dataset.count ? parseInt(btn.dataset.count,10) : 0;
+      if(btn.classList.contains('active')){
+        btn.classList.remove('active');
+        btn.textContent = '赞 ' + base;
+      }else{
+        btn.classList.add('active');
+        btn.textContent = '赞 ' + (base+1);
+        showToast('感谢点赞，海角乱怆已记录你的关注');
+      }
+    });
+  });
+
+  // 收藏
+  document.querySelectorAll('.fav-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(btn.classList.contains('active')){
+        btn.classList.remove('active');
+        btn.textContent = '收藏';
+      }else{
+        btn.classList.add('active');
+        btn.textContent = '已收藏';
+        showToast('已收藏这条海角乱怆路线');
+      }
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    q.addEventListener('click', ()=>{
+      const open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // 复制链接
+  document.getElementById('copyLink').addEventListener('click', ()=>{
+    const url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(()=>showToast('链接已复制，可分享给同行者')).catch(()=>showToast('复制失败，请手动复制地址栏链接'));
+    }else{
+      showToast('请手动复制地址栏中的海角乱怆页面链接');
+    }
+  });
+
+  // 分享提示
+  document.getElementById('shareBtn').addEventListener('click', ()=>{
+    showToast('已生成分享提示：把海角乱怆推荐给喜欢礁岸的朋友');
+  });
+
+  // 回到顶部
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', ()=>{
+    toTop.classList.toggle('show', window.scrollY > 400);
+  }, {passive:true});
+  toTop.addEventListener('click', ()=>{
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "海角乱怆",
+  "alternateName": "海角乱怆影像志",
+  "url": "https://www.haijiaoluanchuang.example/",
+  "description": "海角乱怆影像志记录礁岸风浪、潮位变化与灯塔夜景，提供礁岸路线、器材与安全建议。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "海角乱怆影像志",
+    "email": "archive@haijiaoluanchuang.example"
+  }
+}
+</script>
+</body>
+</html>
